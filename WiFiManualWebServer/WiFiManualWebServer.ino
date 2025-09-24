@@ -1,21 +1,19 @@
 
 #include <ESP8266WiFi.h>
 #include <SoftwareSerial.h>
-#ifndef STASSID
-#define STASSID "56"
-#define STAPSK "dontsovaAlya"
-#endif
+#include "definitions.h"
 
-const char* ssid = STASSID;
-const char* password = STAPSK;
+const char *ssid = STASSID;
+const char *password = STAPSK;
 const int PIN_LED = D0;
 
 // Create an instance of the server
 // specify the port to listen on as an argument
 WiFiServer server(80);
 
-void setup() {
-  Serial.begin(115200); //115200
+void setup()
+{
+  Serial.begin(115200); // 115200
 
   // prepare LED
   pinMode(LED_BUILTIN, OUTPUT);
@@ -32,7 +30,8 @@ void setup() {
   WiFi.mode(WIFI_STA);
   WiFi.begin(ssid, password);
 
-  while (WiFi.status() != WL_CONNECTED) {
+  while (WiFi.status() != WL_CONNECTED)
+  {
     delay(500);
     Serial.print(F("."));
   }
@@ -47,14 +46,18 @@ void setup() {
   Serial.println(WiFi.localIP());
 }
 
-void loop() {
+void loop()
+{
   // Check if a client has connected
   WiFiClient client = server.accept();
-  //Serial.println(WiFi.localIP());
-  if (!client) { return; }
+  // Serial.println(WiFi.localIP());
+  if (!client)
+  {
+    return;
+  }
   Serial.println(F("new client"));
 
-  client.setTimeout(5000);  // default is 1000
+  client.setTimeout(5000); // default is 1000
 
   // Read the first line of the request
   String req = client.readStringUntil('\r');
@@ -63,11 +66,16 @@ void loop() {
 
   // Match the request
   int val;
-  if (req.indexOf(F("/gpio/0")) != -1) {
+  if (req.indexOf(F("/gpio/0")) != -1)
+  {
     val = 0;
-  } else if (req.indexOf(F("/gpio/1")) != -1) {
+  }
+  else if (req.indexOf(F("/gpio/1")) != -1)
+  {
     val = 1;
-  } else {
+  }
+  else
+  {
     Serial.println(F("invalid request"));
     val = digitalRead(LED_BUILTIN);
   }
@@ -78,7 +86,8 @@ void loop() {
 
   // read/ignore the rest of the request
   // do not client.flush(): it is for output only, see below
-  while (client.available()) {
+  while (client.available())
+  {
     // byte by byte is not very efficient
     client.read();
   }

@@ -8,29 +8,10 @@
 #include <WifiClientEsp32.h>
 #include <HttpClientEsp32.h>
 #include <HomeLvgl.h>
+#include "definitions.h"
 
 using namespace esp_panel::drivers;
 using namespace esp_panel::board;
-
-#ifndef STASSID
-// #define STASSID "UFI-495947"
-// #define STAPSK "12345678"
-// #define STASSID "car_wifi"
-#define STASSID "56"
-#define STAPSK "dontsovaAlya"
-#define HOST "195.78.246.46"
-#define PORT "8080"
-#define URL "/get-gps"
-#define NTP_SERVER "pool.ntp.org"
-#define GMT_OFFSET 7200
-#define DAY_LIGHT_OFFSET 3600
-#define OPEN_WEATHER_API_KEY "9a77f4e52681be3d74817619d3689c73"
-#define OPEN_WEATHER_HOST "api.openweathermap.org"
-#define OPEN_WEATHER_PORT "80"
-#define OPEN_WEATHER_URL "data/2.5/forecast"
-#define OPEN_WEATHER_LAT "46.405720"
-#define OPEN_WEATHER_LNG "30.720986"
-#endif
 
 const char *wifiSsid = STASSID;
 const char *wifiPassword = STAPSK;
@@ -47,7 +28,7 @@ const char *openWeatherPort = OPEN_WEATHER_PORT;
 const char *openWeatherApiKey = OPEN_WEATHER_API_KEY;
 char *openWeatherLat = OPEN_WEATHER_LAT;
 char *openWeatherLng = OPEN_WEATHER_LNG;
-char* endptr;
+char *endptr;
 double homeLatitude = strtod(OPEN_WEATHER_LAT, &endptr);
 double homeLongitude = strtod(OPEN_WEATHER_LNG, &endptr);
 
