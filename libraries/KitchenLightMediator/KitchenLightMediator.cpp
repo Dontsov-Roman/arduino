@@ -14,12 +14,30 @@ KitchenLightMediator::KitchenLightMediator(
     this->output = output;
     this->timeout = timeout;
     this->buttonIndicator = buttonIndicator;
+    this->isLightSensorAvailable = true;
+}
+
+KitchenLightMediator::KitchenLightMediator(
+    SimpleToggleSensor *button,
+    SimpleMovementSensor *movementSensor,
+    SimpleDigitalOutput *output,
+    SimpleDigitalOutput *buttonIndicator,
+    SimpleTimeout *timeout)
+{
+    this->button = button;
+    this->movementSensor = movementSensor;
+    this->output = output;
+    this->timeout = timeout;
+    this->buttonIndicator = buttonIndicator;
+    this->isLightSensorAvailable = false;
 }
 
 void KitchenLightMediator::begin()
 {
+    if (this->isLightSensorAvailable)
+        this->lightSensor->begin();
+
     this->button->begin();
-    this->lightSensor->begin();
     this->output->begin();
     this->buttonIndicator->begin();
     this->movementSensor->begin();
@@ -30,8 +48,10 @@ void KitchenLightMediator::toggle()
 {
     bool previousButtonState = this->button->isOn();
 
+    if (this->isLightSensorAvailable)
+        this->lightSensor->read();
+
     this->button->read();
-    this->lightSensor->read();
     this->movementSensor->read();
 
     if (this->button->isOn())
@@ -47,18 +67,18 @@ void KitchenLightMediator::toggle()
         this->timeout->checkTimeout();
         return;
     }
-    if (this->output->isOn() && !this->movementSensor->isOn())
+    if (this->output->isOn() && !this->movementSensor->isOn() && this->timeout->checkTimeout())
     {
-        if (this->timeout->checkTimeout())
-        {
-            this->output->switchOff();
-        }
+        this->output->switchOff();
     }
-    if (!this->output->isOn() && this->movementSensor->isOn() && this->lightSensor->isOn())
+    if (!this->output->isOn() && this->movementSensor->isOn())
     {
-        if (this->timeout->checkTimeout())
+        if (!this->isLightSensorAvailable || (this->isLightSensorAvailable && this->lightSensor->isOn()))
         {
-            this->output->switchOn();
+            if (this->timeout->checkTimeout())
+            {
+                this->output->switchOn();
+            }
         }
     }
 }
