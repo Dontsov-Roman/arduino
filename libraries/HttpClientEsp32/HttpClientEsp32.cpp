@@ -17,17 +17,32 @@ HttpClientEsp32::HttpClientEsp32(
     this->url = url;
     this->port = port;
     this->lastResponse = ResponseStruct{};
+    this->client = WiFiClient();
 }
 
 void HttpClientEsp32::begin()
 {
     if (this->isSecure)
     {
-        sprintf(this->fullUrl, "https://%s:%s%s", this->host, this->port, this->url);
+        if (sizeof(this->port) > 0 && !this->isDefaultPort)
+        {
+            sprintf(this->fullUrl, "https://%s:%s%s", this->host, this->port, this->url);
+        }
+        else
+        {
+            sprintf(this->fullUrl, "https://%s%s", this->host, this->url);
+        }
     }
     else
     {
-        sprintf(this->fullUrl, "http://%s:%s%s", this->host, this->port, this->url);
+        if (sizeof(this->port) > 0 && !this->isDefaultPort)
+        {
+            sprintf(this->fullUrl, "http://%s:%s%s", this->host, this->port, this->url);
+        }
+        else
+        {
+            sprintf(this->fullUrl, "http://%s%s", this->host, this->url);
+        }
     }
     this->http.setReuse(true);
     this->setTimeout(5000);
@@ -50,7 +65,7 @@ ResponseStruct *HttpClientEsp32::get(String url)
         newUrl += "http://";
     }
     newUrl += this->host;
-    if (sizeof(this->port) > 0)
+    if (sizeof(this->port) > 0 && !this->isDefaultPort)
     {
         newUrl += ":";
         newUrl += this->port;
@@ -78,6 +93,7 @@ ResponseStruct *HttpClientEsp32::request(String url, const char *method, char *b
 {
     if (this->http.begin(this->client, url))
     {
+        this->http.addHeader("User-Agent", "Mozilla/5.0");
 
         if (method == HTTP_METHOD_POST)
         {
@@ -125,6 +141,11 @@ String HttpClientEsp32::generateQueryUrl(String url, String key, String value)
 void HttpClientEsp32::setSecure(bool isSecure)
 {
     this->isSecure = isSecure;
+}
+
+void HttpClientEsp32::setDefaultPort(bool isDefaultPort)
+{
+    this->isDefaultPort = isDefaultPort;
 }
 void HttpClientEsp32::setTimeout(int timeout)
 {

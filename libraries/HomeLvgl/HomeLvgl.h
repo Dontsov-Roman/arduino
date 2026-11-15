@@ -61,7 +61,7 @@ private:
 
     void createHomeEntities(lv_obj_t *parent);
     void createGpsEntities(lv_obj_t *parent);
-    void createTechEntities(lv_obj_t *parent);
+    // void createTechEntities(lv_obj_t *parent);
     void createWeatherTab();
     void render();
     void renderWeatherTiles();

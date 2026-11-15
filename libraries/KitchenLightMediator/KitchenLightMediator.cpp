@@ -67,18 +67,20 @@ void KitchenLightMediator::toggle()
         this->timeout->checkTimeout();
         return;
     }
+
     if (this->output->isOn() && !this->movementSensor->isOn() && this->timeout->checkTimeout())
     {
         this->output->switchOff();
+        return;
     }
-    if (!this->output->isOn() && this->movementSensor->isOn())
+
+    if (
+        !this->output->isOn() &&
+        this->movementSensor->isOn() &&
+        (!this->isLightSensorAvailable || (this->isLightSensorAvailable && this->lightSensor->isOn())) &&
+        this->timeout->checkTimeout())
     {
-        if (!this->isLightSensorAvailable || (this->isLightSensorAvailable && this->lightSensor->isOn()))
-        {
-            if (this->timeout->checkTimeout())
-            {
-                this->output->switchOn();
-            }
-        }
+        this->output->switchOn();
+        return;
     }
 }

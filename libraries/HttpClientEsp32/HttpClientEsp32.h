@@ -31,6 +31,7 @@ public:
     ResponseStruct *post(char *body, String key, String value);
     void setHost(const char *host);
     void setSecure(bool isSecure);
+    void setDefaultPort(bool isDefaultPort);
     void setTimeout(int timeout);
 
 protected:
@@ -40,6 +41,7 @@ protected:
     ResponseStruct *request(String url, const char *method, char *body);
     String generateQueryUrl(String url, String key, String value);
     bool isSecure = false;
+    bool isDefaultPort = false;
 
 private:
     char fullUrl[64];

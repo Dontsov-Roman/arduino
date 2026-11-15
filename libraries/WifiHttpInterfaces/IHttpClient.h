@@ -31,6 +31,7 @@ public:
     virtual ResponseStruct *post(char *body, String key, String value);
     virtual void setHost(const char *host);
     virtual void setSecure(bool isSecure);
+    virtual void setDefaultPort(bool isDefaultPort);
     virtual void setTimeout(int timeout);
 };
 #endif

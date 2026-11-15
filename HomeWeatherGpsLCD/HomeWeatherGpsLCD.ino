@@ -6,8 +6,10 @@
 #include "lvgl_v8_port.h"
 
 #include <WifiClientEsp32.h>
+#include <WiFiClientSecure.h>
 #include <HttpClientEsp32.h>
 #include <HomeLvgl.h>
+#include <BankGovCurrency.h>
 #include "definitions.h"
 
 using namespace esp_panel::drivers;
@@ -32,14 +34,21 @@ char *endptr;
 double homeLatitude = strtod(OPEN_WEATHER_LAT, &endptr);
 double homeLongitude = strtod(OPEN_WEATHER_LNG, &endptr);
 
+const char *bankCurrencyHost = BANK_CURRENCY_HOST;
+const char *bankCurrencyUrl = BANK_CURRENCY_URL;
+const char *bankCurrencyPort = BANK_CURRENCY_PORT;
+
 SimpleTimeout ntpTimer(1000);
 SimpleTimeout openWeatherTimer(15 * 60 * 1000);
+SimpleTimeout bankCurrencyTimer(15 * 60 * 1000);
 
 WifiClientEsp32 wifiClient(wifiSsid, wifiPassword);
 HttpClientEsp32 httpClient(host, url, port);
 HttpClientEsp32 httpClientOW(openWeatherHost, openWeatherUrl, openWeatherPort);
+HttpClientEsp32 httpClientBankCurrency(bankCurrencyHost, bankCurrencyUrl);
 
 OpenWeather openWeather(&httpClientOW, &openWeatherTimer, openWeatherApiKey);
+BankGovCurrency bankCurrency(&bankCurrencyTimer, &httpClientBankCurrency);
 NtpTime ntpTime(&ntpTimer, ntpServer, gmtOffset, dayLightOffset);
 HomeLvgl mylvgl(&wifiClient, &httpClient, &ntpTime, &openWeather, homeLatitude, homeLongitude);
 void setup()
@@ -51,6 +60,7 @@ void setup()
     Serial.println("Initializing board");
     Board *board = new Board();
     board->init();
+    bankCurrency.begin();
 
 #if LVGL_PORT_AVOID_TEARING_MODE
     auto lcd = board->getLCD();
@@ -86,5 +96,6 @@ void loop()
 {
     // Serial.println("IDLE loop");
     mylvgl.loop();
+    bankCurrency.loop();
     delay(1000);
 }

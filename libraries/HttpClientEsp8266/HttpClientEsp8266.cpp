@@ -107,6 +107,10 @@ void HttpClientEsp8266::setSecure(bool isSecure)
 {
     this->isSecure = isSecure;
 }
+void HttpClientEsp8266::setDefaultPort(bool isDefaultPort)
+{
+    this->isDefaultPort = isDefaultPort;
+}
 void HttpClientEsp8266::setTimeout(int timeout)
 {
     http.setTimeout(timeout);
