@@ -5,6 +5,7 @@ HomeLvgl::HomeLvgl(
     IHttpClient *gpsHttpClient,
     NtpTime *ntpTime,
     OpenWeather *openWeather,
+    BankGovCurrency *bankCurrency,
     double homeLatitude,
     double homeLongitude)
 {
@@ -12,6 +13,7 @@ HomeLvgl::HomeLvgl(
     this->gpsHttpClient = gpsHttpClient;
     this->ntpTime = ntpTime;
     this->openWeather = openWeather;
+    this->bankCurrency = bankCurrency;
     this->homeLatitude = homeLatitude;
     this->homeLongitude = homeLongitude;
 }
@@ -22,6 +24,8 @@ void HomeLvgl::begin()
     this->ntpTime->begin();
     this->openWeather->begin();
     this->openWeather->getWeather();
+    this->bankCurrency->begin();
+    this->bankCurrency->getCurrency();
     // LVGL flex style
     lv_style_init(&this->style);
     lv_style_set_flex_flow(&this->style, LV_FLEX_FLOW_ROW_WRAP);
@@ -40,15 +44,15 @@ void HomeLvgl::begin()
     // Create Tab Content
     this->gpsContent = this->createTabContent(this->homeTab);
     this->lightContent = this->createTabContent(this->homeTab);
-    // this->techInfoContent = this->createTabContent(this->homeTab);
+    this->currencyContent = this->createTabContent(this->homeTab);
 
     this->createHomeEntities(this->lightContent);
     this->createGpsEntities(this->gpsContent);
-    // this->createTechEntities(this->techInfoContent);
+    this->createCurrencyEntities(this->currencyContent);
     this->createWeatherTab();
 
     lv_obj_align_to(this->gpsContent, this->lightContent, LV_ALIGN_OUT_BOTTOM_LEFT, 0, 20);
-    // lv_obj_align_to(this->techInfoContent, this->gpsContent, LV_ALIGN_OUT_BOTTOM_LEFT, 0, 20);
+    lv_obj_align_to(this->currencyContent, this->gpsContent, LV_ALIGN_OUT_BOTTOM_LEFT, 0, 20);
 }
 
 lv_obj_t *HomeLvgl::createTabContent(lv_obj_t *parent)
@@ -57,22 +61,15 @@ lv_obj_t *HomeLvgl::createTabContent(lv_obj_t *parent)
     lv_obj_set_size(tabContent, lv_pct(100), LV_SIZE_CONTENT);
     return tabContent;
 }
-// void HomeLvgl::createTechEntities(lv_obj_t *parent)
-// {
-//     lv_obj_t *title = lv_label_create(parent);
-//     lv_obj_t *launchLabel = lv_label_create(parent);
-//     lv_obj_set_height(launchLabel, LV_SIZE_CONTENT);
-//     lv_label_set_recolor(launchLabel, true);
-//     lv_label_set_text(launchLabel, "#0000ff Launch Time:");
-//     lv_obj_set_height(title, LV_SIZE_CONTENT);
-//     lv_label_set_recolor(title, true);
-//     lv_label_set_text(title, "#0000ff Tech Information");
-//     lv_obj_align(title, LV_ALIGN_TOP_MID, 0, 0);
-//     lv_obj_align(launchLabel, LV_ALIGN_OUT_BOTTOM_LEFT, 0, 20);
+void HomeLvgl::createCurrencyEntities(lv_obj_t *parent)
+{
+    lv_obj_add_style(parent, &this->style, 0);
 
-//     this->launchTimeLabel = lv_label_create(parent);
-//     lv_obj_align_to(this->launchTimeLabel, launchLabel, LV_ALIGN_OUT_RIGHT_MID, 10, 0);
-// }
+    for (int i = 0; i < this->currencyTileCount; ++i)
+    {
+        this->currencieTile[i].begin(this->currencyContent);
+    }
+}
 void HomeLvgl::createHomeEntities(lv_obj_t *parent)
 {
     lv_obj_t *title = lv_label_create(parent);
@@ -128,7 +125,7 @@ void HomeLvgl::createGpsEntities(lv_obj_t *parent)
     lv_obj_set_height(launchLabel, LV_SIZE_CONTENT);
     lv_label_set_recolor(launchLabel, true);
     lv_label_set_text(launchLabel, "#0000ff Launch Time:");
-    lv_obj_align(launchLabel, LV_ALIGN_TOP_MID, 0, 20);
+    lv_obj_align(launchLabel, LV_ALIGN_TOP_MID, 0, 0);
     this->launchTimeLabel = lv_label_create(parent);
     lv_obj_align_to(this->launchTimeLabel, launchLabel, LV_ALIGN_OUT_RIGHT_MID, 10, 0);
 }
@@ -191,6 +188,16 @@ void HomeLvgl::render()
     }
 
     this->renderWeatherTiles();
+    this->renderCurrencies();
+}
+void HomeLvgl::renderCurrencies()
+{
+    for (int i = 0; i < this->currencyTileCount; ++i)
+    {
+        this->currencieTile[i].setCode(this->bankCurrency->currencies[i].cc);
+        this->currencieTile[i].setLabel(this->bankCurrency->currencies[i].name);
+        this->currencieTile[i].setRate(this->bankCurrency->currencies[i].rate);
+    }
 }
 
 int HomeLvgl::getWeatherTileCount()
@@ -225,6 +232,7 @@ void HomeLvgl::loop()
     {
         this->ntpTime->loop();
         this->openWeather->loop();
+        this->bankCurrency->loop();
         if (this->getGpsTimeout.checkTimeout())
         {
             ResponseStruct *response = this->gpsHttpClient->get();

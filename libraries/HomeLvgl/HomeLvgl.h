@@ -15,7 +15,9 @@
 #include <NtpTime.h>
 #include <OpenWeather.h>
 #include <WeatherTileLvgl.h>
+#include <CurrencyTileLvgl.h>
 #include <ArduinoJson.h>
+#include <BankGovCurrency.h>
 
 class HomeLvgl
 {
@@ -32,10 +34,14 @@ private:
     char distance[64];
     int weatherTileCount = 6;
     WeatherTileLvgl weatherTile[6];
+
+    int currencyTileCount = 6;
+    CurrencyTileLvgl currencieTile[6];
     IWifiClient *wifiClient;
     IHttpClient *gpsHttpClient;
     NtpTime *ntpTime;
     OpenWeather *openWeather;
+    BankGovCurrency *bankCurrency;
 
     String turnOnLightUrl = "/led/1";
     String turnOffLightUrl = "/led/0";
@@ -48,7 +54,7 @@ private:
     // Tabs content
     lv_obj_t *createTabContent(lv_obj_t *parent);
     lv_obj_t *lightContent;
-    lv_obj_t *techInfoContent;
+    lv_obj_t *currencyContent;
     lv_obj_t *gpsContent;
     lv_obj_t *weatherContent;
 
@@ -61,10 +67,11 @@ private:
 
     void createHomeEntities(lv_obj_t *parent);
     void createGpsEntities(lv_obj_t *parent);
-    // void createTechEntities(lv_obj_t *parent);
+    void createCurrencyEntities(lv_obj_t *parent);
     void createWeatherTab();
     void render();
     void renderWeatherTiles();
+    void renderCurrencies();
 
     // Button events
     void turnOnLight(lv_event_t *e);
@@ -86,6 +93,7 @@ public:
         IHttpClient *gpsHttpClient,
         NtpTime *ntpTime,
         OpenWeather *openWeather,
+        BankGovCurrency *bankCurrency,
         double homeLatitude,
         double homeLongitude);
     void begin();

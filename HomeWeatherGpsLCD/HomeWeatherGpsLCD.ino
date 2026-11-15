@@ -50,7 +50,7 @@ HttpClientEsp32 httpClientBankCurrency(bankCurrencyHost, bankCurrencyUrl, wifiCl
 OpenWeather openWeather(&httpClientOW, &openWeatherTimer, openWeatherApiKey);
 BankGovCurrency bankCurrency(&bankCurrencyTimer, &httpClientBankCurrency);
 NtpTime ntpTime(&ntpTimer, ntpServer, gmtOffset, dayLightOffset);
-HomeLvgl mylvgl(&wifiClient, &httpClient, &ntpTime, &openWeather, homeLatitude, homeLongitude);
+HomeLvgl mylvgl(&wifiClient, &httpClient, &ntpTime, &openWeather, &bankCurrency, homeLatitude, homeLongitude);
 void setup()
 {
     Serial.begin(115200);
@@ -61,7 +61,6 @@ void setup()
     Serial.println("Initializing board");
     Board *board = new Board();
     board->init();
-    bankCurrency.begin();
 
 #if LVGL_PORT_AVOID_TEARING_MODE
     auto lcd = board->getLCD();
@@ -97,6 +96,5 @@ void loop()
 {
     // Serial.println("IDLE loop");
     mylvgl.loop();
-    bankCurrency.loop();
     delay(1000);
 }
