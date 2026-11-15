@@ -32,3 +32,7 @@ String WifiClientEsp32::getLocalIP()
 {
     return WiFi.localIP().toString();
 }
+WiFiClient *WifiClientEsp32::getClient()
+{
+    return &this->client;
+}

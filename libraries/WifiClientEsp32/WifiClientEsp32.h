@@ -9,7 +9,6 @@
 #include <WiFiMulti.h>
 #include <WiFiClient.h>
 #include <ResponseStruct.h>
-
 #include <IWifiClient.h>
 
 class WifiClientEsp32 : public IWifiClient
@@ -22,6 +21,7 @@ public:
     void begin();
     bool isConnected();
     String getLocalIP();
+    WiFiClient *getClient();
 
 protected:
     const char *wifiSsid;

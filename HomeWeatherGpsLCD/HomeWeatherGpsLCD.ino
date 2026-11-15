@@ -43,9 +43,9 @@ SimpleTimeout openWeatherTimer(15 * 60 * 1000);
 SimpleTimeout bankCurrencyTimer(15 * 60 * 1000);
 
 WifiClientEsp32 wifiClient(wifiSsid, wifiPassword);
-HttpClientEsp32 httpClient(host, url, port);
-HttpClientEsp32 httpClientOW(openWeatherHost, openWeatherUrl, openWeatherPort);
-HttpClientEsp32 httpClientBankCurrency(bankCurrencyHost, bankCurrencyUrl);
+HttpClientEsp32 httpClient(host, url, port,wifiClient.getClient());
+HttpClientEsp32 httpClientOW(openWeatherHost, openWeatherUrl, openWeatherPort,wifiClient.getClient());
+HttpClientEsp32 httpClientBankCurrency(bankCurrencyHost, bankCurrencyUrl, wifiClient.getClient());
 
 OpenWeather openWeather(&httpClientOW, &openWeatherTimer, openWeatherApiKey);
 BankGovCurrency bankCurrency(&bankCurrencyTimer, &httpClientBankCurrency);

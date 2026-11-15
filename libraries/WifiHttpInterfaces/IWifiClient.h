@@ -5,6 +5,7 @@
 #else
 #include <WProgram.h>
 #endif
+#include <WiFiClient.h>
 
 class IWifiClient
 {
@@ -12,5 +13,6 @@ public:
     virtual void begin();
     virtual bool isConnected();
     virtual String getLocalIP();
+    virtual WiFiClient *getClient();
 };
 #endif

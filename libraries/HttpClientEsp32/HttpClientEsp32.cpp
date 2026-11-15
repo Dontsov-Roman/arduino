@@ -17,7 +17,29 @@ HttpClientEsp32::HttpClientEsp32(
     this->url = url;
     this->port = port;
     this->lastResponse = ResponseStruct{};
-    this->client = WiFiClient();
+}
+
+HttpClientEsp32::HttpClientEsp32(
+    const char *host,
+    const char *url,
+    WiFiClient *wifiClient)
+{
+    this->host = host;
+    this->url = url;
+    this->wifiClient = wifiClient;
+    this->lastResponse = ResponseStruct{};
+}
+HttpClientEsp32::HttpClientEsp32(
+    const char *host,
+    const char *url,
+    const char *port,
+    WiFiClient *wifiClient)
+{
+    this->host = host;
+    this->url = url;
+    this->port = port;
+    this->wifiClient = wifiClient;
+    this->lastResponse = ResponseStruct{};
 }
 
 void HttpClientEsp32::begin()
@@ -91,7 +113,7 @@ ResponseStruct *HttpClientEsp32::post(char *body, String key, String value)
 
 ResponseStruct *HttpClientEsp32::request(String url, const char *method, char *body)
 {
-    if (this->http.begin(this->client, url))
+    if (this->http.begin(*this->wifiClient, url))
     {
         this->http.addHeader("User-Agent", "Mozilla/5.0");
 

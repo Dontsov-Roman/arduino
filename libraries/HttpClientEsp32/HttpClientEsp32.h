@@ -8,6 +8,7 @@
 #endif
 #include <WiFi.h>
 #include <WiFiClient.h>
+#include <IWifiClient.h>
 
 #include <HTTPClient.h>
 #include <IHttpClient.h>
@@ -23,6 +24,18 @@ public:
         const char *host,
         const char *url,
         const char *port);
+
+    HttpClientEsp32(
+        const char *host,
+        const char *url,
+        WiFiClient *wifiClient);
+
+    HttpClientEsp32(
+        const char *host,
+        const char *url,
+        const char *port,
+        WiFiClient *wifiClient);
+
     void begin();
     ResponseStruct *get();
     ResponseStruct *get(String url);
@@ -37,6 +50,7 @@ public:
 protected:
     HTTPClient http;
     WiFiClient client;
+    WiFiClient *wifiClient;
     ResponseStruct lastResponse;
     ResponseStruct *request(String url, const char *method, char *body);
     String generateQueryUrl(String url, String key, String value);

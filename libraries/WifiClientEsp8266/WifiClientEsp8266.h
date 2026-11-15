@@ -22,6 +22,7 @@ public:
     void begin();
     bool isConnected();
     String getLocalIP();
+    WiFiClient *getClient();
 
 protected:
     const char *wifiSsid;

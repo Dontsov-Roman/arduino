@@ -30,3 +30,7 @@ String WifiClientEsp8266::getLocalIP()
 {
     return WiFi.localIP().toString();
 }
+WiFiClient *WifiClientEsp8266::getClient()
+{
+    return &this->client;
+}
