@@ -32,6 +32,8 @@ public:
     bool setSecure(bool isSecure);
     bool setDefaultPort(bool isDefaultPort);
     void setTimeout(int timeout);
+    Stream &getStream(const char *url, const char *method, const char *body);
+    void finishStream();
 
 protected:
     WifiClientEsp8266 *wifiClient;

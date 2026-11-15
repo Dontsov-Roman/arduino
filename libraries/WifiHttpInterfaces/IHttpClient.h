@@ -33,5 +33,8 @@ public:
     virtual void setSecure(bool isSecure);
     virtual void setDefaultPort(bool isDefaultPort);
     virtual void setTimeout(int timeout);
+    virtual Stream &getStream();
+    virtual Stream &getStream(const char *url, const char *method, const char *body);
+    virtual void finishStream();
 };
 #endif

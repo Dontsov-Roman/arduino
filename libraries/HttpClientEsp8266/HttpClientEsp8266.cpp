@@ -115,3 +115,33 @@ void HttpClientEsp8266::setTimeout(int timeout)
 {
     http.setTimeout(timeout);
 }
+
+Stream &HttpClientEsp8266::getStream(const char *url, const char *method, const char *body)
+{
+    if (this->http.begin(*this->wifiClient, url))
+    {
+        if (method == HTTP_METHOD_POST)
+        {
+            this->lastResponse.code = http.POST(body);
+        }
+        else
+        {
+            this->lastResponse.code = http.GET();
+        }
+
+        if (this->lastResponse.code == 0)
+        {
+            Serial.printf("[HTTP] GET...%s failed, error: %s\n", url, http.errorToString(this->lastResponse.code).c_str());
+        }
+    }
+    else
+    {
+        Serial.println("[HTTP] Unable to connect");
+    }
+    return this->http.getStream();
+}
+void HttpClientEsp8266::finishStream()
+{
+    this->client.flush();
+    this->http.end();
+}

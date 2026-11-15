@@ -40,7 +40,7 @@ const char *bankCurrencyPort = BANK_CURRENCY_PORT;
 
 SimpleTimeout ntpTimer(1000);
 SimpleTimeout openWeatherTimer(15 * 60 * 1000);
-SimpleTimeout bankCurrencyTimer(15 * 60 * 1000);
+SimpleTimeout bankCurrencyTimer(60 * 60 * 1000);
 
 WifiClientEsp32 wifiClient(wifiSsid, wifiPassword);
 HttpClientEsp32 httpClient(host, url, port, wifiClient.getClient());

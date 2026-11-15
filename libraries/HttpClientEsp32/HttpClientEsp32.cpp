@@ -115,8 +115,6 @@ ResponseStruct *HttpClientEsp32::request(String url, const char *method, char *b
 {
     if (this->http.begin(*this->wifiClient, url))
     {
-        this->http.addHeader("User-Agent", "Mozilla/5.0");
-
         if (method == HTTP_METHOD_POST)
         {
             this->lastResponse.code = http.POST(body);
@@ -172,4 +170,38 @@ void HttpClientEsp32::setDefaultPort(bool isDefaultPort)
 void HttpClientEsp32::setTimeout(int timeout)
 {
     http.setTimeout(timeout);
+}
+Stream &HttpClientEsp32::getStream()
+{
+    const char *body;
+    return this->getStream(this->fullUrl, HTTP_METHOD_GET, body);
+}
+Stream &HttpClientEsp32::getStream(const char *url, const char *method, const char *body)
+{
+    if (this->http.begin(*this->wifiClient, url))
+    {
+        if (method == HTTP_METHOD_POST)
+        {
+            this->lastResponse.code = http.POST(body);
+        }
+        else
+        {
+            this->lastResponse.code = http.GET();
+        }
+
+        if (this->lastResponse.code == 0)
+        {
+            Serial.printf("[HTTP] GET...%s failed, error: %s\n", url, http.errorToString(this->lastResponse.code).c_str());
+        }
+    }
+    else
+    {
+        Serial.println("[HTTP] Unable to connect");
+    }
+    return this->http.getStream();
+}
+void HttpClientEsp32::finishStream()
+{
+    this->client.flush();
+    this->http.end();
 }

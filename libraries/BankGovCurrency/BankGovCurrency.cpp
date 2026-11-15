@@ -33,7 +33,7 @@ void BankGovCurrency::getCurrency()
         return;
     }
 
-    JsonArray array = doc.as<JsonArray>();
+    JsonArray array = this->doc.as<JsonArray>();
 
     for (JsonObject item : array)
     {
