@@ -14,6 +14,13 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include <string.h>
+struct CurrencyItem
+{
+    const char *cc;
+    float rate;
+    const char *name;
+};
+
 class BankGovCurrency
 {
 private:
@@ -28,5 +35,14 @@ public:
     void getCurrency();
     JsonDocument *getLastJsonDoc();
     void serializeToSerial();
+
+    CurrencyItem currencies[6] = {
+        {"USD", 0.0f, "US Dollar"},
+        {"EUR", 0.0f, "Euro"},
+        {"XAU", 0.0f, "Gold"},
+        {"XAG", 0.0f, "Silver"},
+        {"XPT", 0.0f, "Platinum"},
+        {"XPD", 0.0f, "Paladium"},
+    };
 };
 #endif

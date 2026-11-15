@@ -25,11 +25,30 @@ void BankGovCurrency::loop()
 
 void BankGovCurrency::getCurrency()
 {
-    Serial.println("BankCurrency get response to doc...");
+    const size_t CURRENCY_COUNT = sizeof(this->currencies) / sizeof(this->currencies[0]);
     ResponseStruct *r = this->client->get();
-    deserializeJson(this->doc, r->response);
-    Serial.println(r->code);
-    Serial.println(r->response);
+    DeserializationError error = deserializeJson(this->doc, r->response);
+    if (error)
+    {
+        return;
+    }
+
+    JsonArray array = doc.as<JsonArray>();
+
+    for (JsonObject item : array)
+    {
+        const char *cc = item["cc"];
+        if (!cc)
+            continue;
+        for (size_t i = 0; i < CURRENCY_COUNT; i++)
+        {
+            if (strcmp(cc, this->currencies[i].cc) == 0)
+            {
+                this->currencies[i].rate = item["rate"].as<float>();
+                break;
+            }
+        }
+    }
 }
 
 JsonDocument *BankGovCurrency::getLastJsonDoc()
@@ -40,6 +59,10 @@ JsonDocument *BankGovCurrency::getLastJsonDoc()
 void BankGovCurrency::serializeToSerial()
 {
     Serial.println("BankCurrency:");
-    serializeJson(this->doc, Serial);
-    Serial.println("");
+    const size_t CURRENCY_COUNT = sizeof(currencies) / sizeof(currencies[0]);
+    for (size_t i = 0; i < CURRENCY_COUNT; i++)
+    {
+        Serial.println(this->currencies[i].cc);
+        Serial.println(this->currencies[i].rate);
+    }
 }

@@ -10,8 +10,6 @@
 #include <WiFiClient.h>
 #include <ResponseStruct.h>
 
-#include <IWifiClient.h>
-
 class WifiClientEsp8266 : public IWifiClient
 {
 public:

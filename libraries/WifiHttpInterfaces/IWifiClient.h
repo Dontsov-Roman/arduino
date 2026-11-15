@@ -14,5 +14,6 @@ public:
     virtual bool isConnected();
     virtual String getLocalIP();
     virtual WiFiClient *getClient();
+    virtual WiFiClient *getSecureClient();
 };
 #endif

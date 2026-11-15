@@ -36,3 +36,11 @@ WiFiClient *WifiClientEsp32::getClient()
 {
     return &this->client;
 }
+WiFiClient *WifiClientEsp32::getSecureClient()
+{
+    return &this->secureClient;
+}
+void WifiClientEsp32::setInsecure()
+{
+    this->secureClient.setInsecure();
+}

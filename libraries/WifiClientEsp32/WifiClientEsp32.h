@@ -8,6 +8,7 @@
 #include <WiFi.h>
 #include <WiFiMulti.h>
 #include <WiFiClient.h>
+#include <WiFiClientSecure.h>
 #include <ResponseStruct.h>
 #include <IWifiClient.h>
 
@@ -22,11 +23,14 @@ public:
     bool isConnected();
     String getLocalIP();
     WiFiClient *getClient();
+    WiFiClient *getSecureClient();
+    void setInsecure();
 
 protected:
     const char *wifiSsid;
     const char *wifiPassword;
     WiFiMulti wifiMulti;
     WiFiClient client;
+    WiFiClientSecure secureClient;
 };
 #endif
