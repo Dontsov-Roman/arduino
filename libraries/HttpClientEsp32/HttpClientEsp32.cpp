@@ -205,3 +205,7 @@ void HttpClientEsp32::finishStream()
     this->client.flush();
     this->http.end();
 }
+void HttpClientEsp32::useHTTP10(bool val)
+{
+    this->http.useHTTP10(val);
+}

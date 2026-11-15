@@ -37,12 +37,12 @@ public:
     void serializeToSerial();
 
     CurrencyItem currencies[6] = {
+        {"XPD", 0.0f, "Paladium"},
+        {"XPT", 0.0f, "Platinum"},
+        {"XAG", 0.0f, "Silver"},
+        {"XAU", 0.0f, "Gold"},
         {"USD", 0.0f, "US Dollar"},
         {"EUR", 0.0f, "Euro"},
-        {"XAU", 0.0f, "Gold"},
-        {"XAG", 0.0f, "Silver"},
-        {"XPT", 0.0f, "Platinum"},
-        {"XPD", 0.0f, "Paladium"},
     };
 };
 #endif

@@ -46,8 +46,10 @@ public:
     void setSecure(bool isSecure);
     void setDefaultPort(bool isDefaultPort);
     void setTimeout(int timeout);
+
     Stream &getStream();
     Stream &getStream(const char *url, const char *method, const char *body);
+    void useHTTP10(bool val);
     void finishStream();
 
 protected:

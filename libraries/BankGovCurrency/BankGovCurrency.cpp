@@ -2,7 +2,6 @@
 
 BankGovCurrency::BankGovCurrency(SimpleTimeout *timeout, IHttpClient *client)
 {
-
     this->client = client;
     this->timeout = timeout;
 }
@@ -26,8 +25,8 @@ void BankGovCurrency::loop()
 void BankGovCurrency::getCurrency()
 {
     const size_t CURRENCY_COUNT = sizeof(this->currencies) / sizeof(this->currencies[0]);
-    ResponseStruct *r = this->client->get();
-    DeserializationError error = deserializeJson(this->doc, r->response);
+
+    DeserializationError error = deserializeJson(this->doc, this->client->get()->response);
     if (error)
     {
         return;
