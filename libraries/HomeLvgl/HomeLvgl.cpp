@@ -125,7 +125,7 @@ void HomeLvgl::createGpsEntities(lv_obj_t *parent)
     lv_obj_set_height(launchLabel, LV_SIZE_CONTENT);
     lv_label_set_recolor(launchLabel, true);
     lv_label_set_text(launchLabel, "#0000ff Launch Time:");
-    lv_obj_align(launchLabel, LV_ALIGN_TOP_MID, 0, 0);
+    lv_obj_align_to(launchLabel, coordsLabel, LV_ALIGN_BOTTOM_LEFT, 0, 20);
     this->launchTimeLabel = lv_label_create(parent);
     lv_obj_align_to(this->launchTimeLabel, launchLabel, LV_ALIGN_OUT_RIGHT_MID, 10, 0);
 }
