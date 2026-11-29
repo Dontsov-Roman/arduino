@@ -8,6 +8,7 @@
 #include <math.h>
 #endif
 #include <SimpleParser.h>
+#include <ArduinoJson.h>
 
 class GpsData
 {
@@ -18,6 +19,7 @@ public:
     char *getGpsLatLng();
     void parse(String str);
     double getDistanceTo(double latitude, double longitude);
+    JsonDocument *toJson();
     bool isLocationReady = false;
     bool isDateTimeReady = false;
     long year;
@@ -39,5 +41,6 @@ protected:
     SimpleParser dateParser = SimpleParser('/');
     SimpleParser timeParser = SimpleParser(':');
     double toRadians(double degree);
+    JsonDocument jsonDoc;
 };
 #endif

@@ -1,0 +1,16 @@
+#ifndef I_SIGNATURE_H
+#define I_SIGNATURE_H
+
+#if ARDUINO >= 100
+#include <Arduino.h>
+#else
+#include <WProgram.h>
+#endif
+
+class ISignature
+{
+public:
+    esp_err_t virtual sign(const char *payload, uint8_t *signature);
+    bool virtual check(const char *payload, uint8_t *signature);
+};
+#endif

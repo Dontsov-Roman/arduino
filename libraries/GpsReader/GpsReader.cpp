@@ -84,3 +84,8 @@ void GpsReader::fixTimeByGmt()
     }
   }
 }
+
+JsonDocument *GpsReader::toJson()
+{
+  return this->gpsData.toJson();
+}

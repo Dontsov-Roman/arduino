@@ -85,3 +85,17 @@ void GpsData::parse(String str)
     this->isDateTimeReady = true;
     this->isLocationReady = true;
 }
+
+JsonDocument *GpsData::toJson()
+{
+    this->jsonDoc['lat'] = this->latitude;
+    this->jsonDoc['lng'] = this->longitude;
+    this->jsonDoc['year'] = this->year;
+    this->jsonDoc['month'] = this->month;
+    this->jsonDoc['day'] = this->day;
+    this->jsonDoc['hour'] = this->hour;
+    this->jsonDoc['minute'] = this->minute;
+    this->jsonDoc['second'] = this->second;
+
+    return &this->jsonDoc;
+}

@@ -10,21 +10,25 @@
 #include <SoftwareSerial.h>
 #include <TinyGPSPlus.h>
 #include <GpsData.h>
+#include <ArduinoJson.h>
 
-class GpsReader {
-    public:
-        GpsReader(SoftwareSerial *ss);
-        void readGpsData();
-        char* getGpsData();
-        char* getGpsDateTime();
-        char* getGpsLatLng();
-        bool isReady();
-    protected:
-        void fixTimeByGmt();
-        TinyGPSPlus gps;
-        GpsData gpsData;
-        SoftwareSerial *ss;
-        unsigned long gpsReadDelay;
-        int GMT;
+class GpsReader
+{
+public:
+    GpsReader(SoftwareSerial *ss);
+    void readGpsData();
+    char *getGpsData();
+    char *getGpsDateTime();
+    char *getGpsLatLng();
+    bool isReady();
+    JsonDocument *toJson();
+
+protected:
+    void fixTimeByGmt();
+    TinyGPSPlus gps;
+    GpsData gpsData;
+    SoftwareSerial *ss;
+    unsigned long gpsReadDelay;
+    int GMT;
 };
 #endif
