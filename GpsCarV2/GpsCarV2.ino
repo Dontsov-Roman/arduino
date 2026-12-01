@@ -9,6 +9,7 @@
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
 
+#include "RsaSignature.h"
 #include <WifiClientEsp32.h>
 #include <HttpClientEsp32.h>
 #include "definitions.h"

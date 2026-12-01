@@ -1,4 +1,5 @@
 .vscode
+.idea
 **/definitions.h
 **/credentials.h
 **/creds.h
