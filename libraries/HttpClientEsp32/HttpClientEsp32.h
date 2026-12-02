@@ -41,12 +41,14 @@ public:
     ResponseStruct *get(String url);
     ResponseStruct *get(String key, String value);
     ResponseStruct *post(const char *body);
+    ResponseStruct *post(JsonDocument &json);
     ResponseStruct *post(char *body);
     ResponseStruct *post(char *body, String key, String value);
     void setHost(const char *host);
     void setSecure(bool isSecure);
     void setDefaultPort(bool isDefaultPort);
     void setTimeout(int timeout);
+    void setHeaders(const std::vector<HeaderStruct> *headers);
 
     Stream &getStream();
     Stream &getStream(const char *url, const char *method, const char *body);
@@ -61,6 +63,7 @@ protected:
     ResponseStruct *request(String url, const char *method, char *body);
     ResponseStruct *request(String url, const char *method, const char *body);
     String generateQueryUrl(String url, String key, String value);
+    void addHttpHeaders();
     bool isSecure = false;
     bool isDefaultPort = false;
 
@@ -69,5 +72,6 @@ private:
     const char *host;
     const char *port;
     const char *url;
+    const std::vector<HeaderStruct> *headers;
 };
 #endif

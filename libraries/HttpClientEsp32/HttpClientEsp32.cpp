@@ -106,6 +106,13 @@ ResponseStruct *HttpClientEsp32::post(char *body)
 {
     return this->request(this->fullUrl, HTTP_METHOD_POST, body);
 }
+
+ResponseStruct *HttpClientEsp32::post(JsonDocument &json)
+{
+    String str;
+    serializeJson(json, str);
+    return this->request(this->fullUrl, HTTP_METHOD_POST, str.c_str());
+}
 ResponseStruct *HttpClientEsp32::post(const char *body)
 {
     return this->request(this->fullUrl, HTTP_METHOD_POST, body);
@@ -118,6 +125,7 @@ ResponseStruct *HttpClientEsp32::request(String url, const char *method, const c
 {
     if (this->http.begin(*this->wifiClient, url))
     {
+        this->addHttpHeaders();
         if (method == HTTP_METHOD_POST)
         {
             this->lastResponse.code = http.POST(body);
@@ -175,19 +183,28 @@ void HttpClientEsp32::setDefaultPort(bool isDefaultPort)
 {
     this->isDefaultPort = isDefaultPort;
 }
+
 void HttpClientEsp32::setTimeout(int timeout)
 {
     http.setTimeout(timeout);
 }
+
+void HttpClientEsp32::setHeaders(const std::vector<HeaderStruct> *headers)
+{
+    this->headers = headers;
+}
+
 Stream &HttpClientEsp32::getStream()
 {
     const char *body;
     return this->getStream(this->fullUrl, HTTP_METHOD_GET, body);
 }
+
 Stream &HttpClientEsp32::getStream(const char *url, const char *method, const char *body)
 {
     if (this->http.begin(*this->wifiClient, url))
     {
+        this->addHttpHeaders();
         if (method == HTTP_METHOD_POST)
         {
             this->lastResponse.code = http.POST(body);
@@ -216,4 +233,14 @@ void HttpClientEsp32::finishStream()
 void HttpClientEsp32::useHTTP10(bool val)
 {
     this->http.useHTTP10(val);
+}
+void HttpClientEsp32::addHttpHeaders()
+{
+    if (this->headers != nullptr && this->headers->size() > 0)
+    {
+        for (const auto &item : *this->headers)
+        {
+            this->http.addHeader(item.name, item.value, false, true);
+        }
+    }
 }
