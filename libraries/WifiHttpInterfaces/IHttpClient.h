@@ -28,6 +28,7 @@ public:
     virtual ResponseStruct *get(String url);
     virtual ResponseStruct *get(String key, String value);
     virtual ResponseStruct *post(char *body);
+    virtual ResponseStruct *post(const char *body);
     virtual ResponseStruct *post(char *body, String key, String value);
     virtual void setHost(const char *host);
     virtual void setSecure(bool isSecure);

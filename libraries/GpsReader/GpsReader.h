@@ -21,7 +21,7 @@ public:
     char *getGpsDateTime();
     char *getGpsLatLng();
     bool isReady();
-    JsonDocument *toJson();
+    JsonDocument &toJson();
 
 protected:
     void fixTimeByGmt();

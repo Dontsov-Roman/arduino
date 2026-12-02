@@ -2,6 +2,7 @@
 #include <SimpleTimeout.h>
 #include <ResponseStruct.h>
 
+GpsCar::GpsCar() {}
 GpsCar::GpsCar(
     GpsReader *gpsReader,
     IWifiClient *wifiClient,
@@ -52,7 +53,6 @@ void GpsCar::loop()
         this->gpsReader->readGpsData();
         if (this->gpsReader->isReady())
         {
-            this->gpsData = this->gpsReader->getGpsData();
             this->displaySwitcher.writeFirstRow(
                 this->gpsReader->getGpsDateTime(),
                 this->localIpString);
@@ -60,7 +60,7 @@ void GpsCar::loop()
                 this->gpsReader->getGpsLatLng(),
                 this->wifiClient->getLocalIP());
             this->displaySwitcher.switchDisplay();
-            ResponseStruct *rp = this->client->get(this->gpsQueryKey, this->gpsData);
+            this->sendData();
         }
         else
         {
@@ -72,4 +72,9 @@ void GpsCar::loop()
                 this->wifiClient->getLocalIP());
         }
     }
+}
+void GpsCar::sendData()
+{
+    this->gpsData = this->gpsReader->getGpsData();
+    ResponseStruct *rp = this->client->get(this->gpsQueryKey, this->gpsData);
 }

@@ -16,6 +16,7 @@
 class GpsCar
 {
 public:
+    GpsCar();
     GpsCar(
         GpsReader *gpsReader,
         IWifiClient *wifiClient,
@@ -45,5 +46,7 @@ protected:
     char *gpsLatLng;
     String localIpString = "Local IP:";
     String noGpsString = "No Gps Signal";
+
+    void sendData();
 };
 #endif

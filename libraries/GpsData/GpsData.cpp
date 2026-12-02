@@ -86,7 +86,7 @@ void GpsData::parse(String str)
     this->isLocationReady = true;
 }
 
-JsonDocument *GpsData::toJson()
+JsonDocument &GpsData::toJson()
 {
     this->jsonDoc['lat'] = this->latitude;
     this->jsonDoc['lng'] = this->longitude;
@@ -97,5 +97,5 @@ JsonDocument *GpsData::toJson()
     this->jsonDoc['minute'] = this->minute;
     this->jsonDoc['second'] = this->second;
 
-    return &this->jsonDoc;
+    return this->jsonDoc;
 }

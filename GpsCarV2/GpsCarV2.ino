@@ -1,4 +1,4 @@
-#include <GpsCar.h>
+#include <GpsCarSigned.h>
 #include <SoftwareSerial.h>
 #include <GpsReader.h>
 // #include <WifiHttpClient.h>
@@ -32,8 +32,9 @@ SoftwareSerial ss(A4, A3);
 GpsReader gpsReader(&ss);
 WifiClientEsp32 wifiClient(wifiSsid, wifiPassword);
 HttpClientEsp32 httpClient(host, url, port);
+RsaSignature rsaSignature;
 
-GpsCar gpsCar(&gpsReader, &wifiClient, &httpClient, &simpleOled);
+GpsCarSigned gpsCar(&gpsReader, &wifiClient, &httpClient, &simpleOled, &rsaSignature);
 
 void setup()
 {

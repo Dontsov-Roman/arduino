@@ -40,6 +40,7 @@ public:
     ResponseStruct *get();
     ResponseStruct *get(String url);
     ResponseStruct *get(String key, String value);
+    ResponseStruct *post(const char *body);
     ResponseStruct *post(char *body);
     ResponseStruct *post(char *body, String key, String value);
     void setHost(const char *host);
@@ -58,6 +59,7 @@ protected:
     WiFiClient *wifiClient;
     ResponseStruct lastResponse;
     ResponseStruct *request(String url, const char *method, char *body);
+    ResponseStruct *request(String url, const char *method, const char *body);
     String generateQueryUrl(String url, String key, String value);
     bool isSecure = false;
     bool isDefaultPort = false;

@@ -19,7 +19,7 @@ public:
     char *getGpsLatLng();
     void parse(String str);
     double getDistanceTo(double latitude, double longitude);
-    JsonDocument *toJson();
+    JsonDocument &toJson();
     bool isLocationReady = false;
     bool isDateTimeReady = false;
     long year;

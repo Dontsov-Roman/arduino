@@ -106,12 +106,15 @@ ResponseStruct *HttpClientEsp32::post(char *body)
 {
     return this->request(this->fullUrl, HTTP_METHOD_POST, body);
 }
+ResponseStruct *HttpClientEsp32::post(const char *body)
+{
+    return this->request(this->fullUrl, HTTP_METHOD_POST, body);
+}
 ResponseStruct *HttpClientEsp32::post(char *body, String key, String value)
 {
     return this->request(this->generateQueryUrl(this->fullUrl, key, value), HTTP_METHOD_POST, body);
 }
-
-ResponseStruct *HttpClientEsp32::request(String url, const char *method, char *body)
+ResponseStruct *HttpClientEsp32::request(String url, const char *method, const char *body)
 {
     if (this->http.begin(*this->wifiClient, url))
     {
@@ -142,6 +145,11 @@ ResponseStruct *HttpClientEsp32::request(String url, const char *method, char *b
     this->lastResponse.code = 0;
     this->client.flush();
     return &this->lastResponse;
+}
+
+ResponseStruct *HttpClientEsp32::request(String url, const char *method, char *body)
+{
+    return this->request(url, method, body);
 }
 
 void HttpClientEsp32::setHost(const char *host)
