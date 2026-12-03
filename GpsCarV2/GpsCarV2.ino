@@ -10,6 +10,7 @@
 #include <Adafruit_SSD1306.h>
 
 #include "RsaSignature.h"
+#include "MockRsaSignature.h"
 #include <WifiClientEsp32.h>
 #include <HttpClientEsp32.h>
 #include "definitions.h"
@@ -34,7 +35,8 @@ SoftwareSerial ss(A4, A3);
 GpsReader gpsReader(&ss);
 WifiClientEsp32 wifiClient(wifiSsid, wifiPassword);
 HttpClientEsp32 httpClient(host, url, port);
-RsaSignature rsaSignature;
+// RsaSignature rsaSignature;
+MockRsaSignature rsaSignature;
 
 const std::vector<HeaderStruct> headers = {{jsonHeaderName, jsonHeaderValue}};
 

@@ -7,20 +7,28 @@ esp_err_t RsaSignature::sign(const char *payload, uint8_t *signature)
         return ESP_ERR_INVALID_ARG;
     }
 
+    this->createHash(payload, this->shaHash);
+
+    return this->createSignature(this->shaHash, signature);
+}
+
+void RsaSignature::createHash(const char *payload, uint8_t *hash)
+{
     mbedtls_sha256(
         reinterpret_cast<const unsigned char *>(payload),
         strlen(payload),
-        this->shaHash,
+        hash,
         0 // 0 - SHA-256 (possible: SHA-224)
     );
+}
 
-    esp_err_t err = esp_ds_sign(
+esp_err_t RsaSignature::createSignature(uint8_t *hash, uint8_t *signature)
+{
+    return esp_ds_sign(
         this->shaHash,
         &this->deviceDsData,
         HMAC_KEY4,
         signature);
-
-    return err;
 }
 
 esp_err_t RsaSignature::signJson(JsonDocument &payload, JsonDocument &outPayload)
