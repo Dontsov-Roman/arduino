@@ -6,7 +6,7 @@ void MockRsaSignature::createHash(const char *payload, uint8_t *hash)
     mbedtls_sha256_init(&ctx);
 
     if (mbedtls_sha256_starts(&ctx, 0) != 0)
-    { // 0 = SHA-256 (не SHA-224)
+    {
         mbedtls_sha256_free(&ctx);
         return;
     }

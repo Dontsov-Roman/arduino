@@ -11,6 +11,7 @@
 
 #include "RsaSignature.h"
 #include "MockRsaSignature.h"
+#include "DeviceMetaInfo.h"
 #include <WifiClientEsp32.h>
 #include <HttpClientEsp32.h>
 #include "definitions.h"
@@ -37,6 +38,7 @@ WifiClientEsp32 wifiClient(wifiSsid, wifiPassword);
 HttpClientEsp32 httpClient(host, url, port);
 // RsaSignature rsaSignature;
 MockRsaSignature rsaSignature;
+DeviceMetaInfo deviceInfo;
 
 const std::vector<HeaderStruct> headers = {{jsonHeaderName, jsonHeaderValue}};
 
