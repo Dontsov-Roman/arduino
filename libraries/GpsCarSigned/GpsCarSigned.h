@@ -25,6 +25,7 @@ public:
         IHttpClient *client,
         ISimpleDisplay *display,
         ISignature *signature);
+    static constexpr const char *signatureHeaderName = HTTP_HEADER_SIGNATURE;
     static constexpr const char *jsonHeaderName = HTTP_HEADER_CONTENT_TYPE;
     static constexpr const char *jsonHeaderValue = HTTP_HEADER_CONTENT_TYPE_JSON;
 

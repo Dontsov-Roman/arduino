@@ -22,6 +22,7 @@
 #define HTTP_HEADER_TRANSFER_ENCODING "Transfer-Encoding"
 #define HTTP_HEADER_USER_AGENT "User-Agent"
 #define HTTP_HEADER_VALUE_CHUNKED "chunked"
+#define HTTP_HEADER_SIGNATURE "x-signature"
 
 class IHttpClient
 {
