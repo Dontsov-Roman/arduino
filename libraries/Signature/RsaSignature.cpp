@@ -31,16 +31,6 @@ esp_err_t RsaSignature::createSignature(uint8_t *hash, uint8_t *signature)
         signature);
 }
 
-esp_err_t RsaSignature::signJson(JsonDocument &payload, JsonDocument &outPayload)
-{
-    serializeJson(payload, this->serializedJson);
-    esp_err_t err = this->sign(this->serializedJson.c_str(), this->innerSignature);
-    outPayload["payload"] = payload;
-    outPayload["signature"] = this->innerSignature;
-
-    return err;
-}
-
 bool RsaSignature::check(const char *payload, uint8_t *signature)
 {
     esp_err_t err = this->sign(payload, this->innerSignature);

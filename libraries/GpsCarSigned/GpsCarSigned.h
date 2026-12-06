@@ -25,11 +25,17 @@ public:
         IHttpClient *client,
         ISimpleDisplay *display,
         ISignature *signature);
+    static constexpr const char *jsonHeaderName = HTTP_HEADER_CONTENT_TYPE;
+    static constexpr const char *jsonHeaderValue = HTTP_HEADER_CONTENT_TYPE_JSON;
 
 protected:
     void sendData();
     ISignature *signature;
     JsonDocument lastSentDoc;
+    String lastSentPayload;
+    const char *lastSignature;
+    const std::vector<HeaderStruct> defaultHeaders = {{jsonHeaderName, jsonHeaderValue}};
+    std::vector<HeaderStruct> headers;
 };
 
 #endif

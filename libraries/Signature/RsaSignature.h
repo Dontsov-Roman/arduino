@@ -18,7 +18,6 @@ class RsaSignature : public ISignature
 {
 public:
     esp_err_t sign(const char *payload, uint8_t *signature);
-    esp_err_t signJson(JsonDocument &payload, JsonDocument &outPayload);
     bool check(const char *payload, uint8_t *signature);
 
 protected:

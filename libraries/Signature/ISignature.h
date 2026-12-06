@@ -11,7 +11,6 @@ class ISignature
 {
 public:
     esp_err_t virtual sign(const char *payload, uint8_t *signature);
-    esp_err_t virtual signJson(JsonDocument &payload, JsonDocument &outPayload);
     bool virtual check(const char *payload, uint8_t *signature);
 
 protected:

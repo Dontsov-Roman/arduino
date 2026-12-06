@@ -29,8 +29,6 @@ const char *wifiPassword = STAPSK;
 const char *host = HOST;
 const char *port = PORT;
 const char *url = URL;
-const char *jsonHeaderName = HTTP_HEADER_CONTENT_TYPE;
-const char *jsonHeaderValue = HTTP_HEADER_CONTENT_TYPE_JSON;
 
 SoftwareSerial ss(A4, A3);
 GpsReader gpsReader(&ss);
@@ -40,15 +38,12 @@ HttpClientEsp32 httpClient(host, url, port);
 MockRsaSignature rsaSignature;
 DeviceMetaInfo deviceInfo;
 
-const std::vector<HeaderStruct> headers = {{jsonHeaderName, jsonHeaderValue}};
-
 GpsCarSigned gpsCar(&gpsReader, &wifiClient, &httpClient, &simpleOled, &rsaSignature);
 
 void setup()
 {
     Serial.begin(115200);
     ss.begin(9600);
-    httpClient.setHeaders(&headers);
 
     wifiClient.begin();
 

@@ -17,9 +17,19 @@ GpsCarSigned::GpsCarSigned(
 }
 void GpsCarSigned::sendData()
 {
-    this->signature->signJson(this->gpsReader->toJson(), this->lastSentDoc);
-    String payload;
-    serializeJson(this->lastSentDoc, payload);
+    this->lastSentDoc = this->gpsReader->toJson();
+    uint8_t rawSignature[256] = {0};
 
-    ResponseStruct *rp = this->client->post(payload.c_str());
+    serializeJson(this->lastSentDoc, this->lastSentPayload);
+    this->signature->sign(this->lastSentPayload.c_str(), rawSignature);
+    this->lastSignature = reinterpret_cast<const char *>(rawSignature);
+    HeaderStruct signatureHeader{"x-signature", this->lastSignature};
+
+    this->headers.clear();
+    this->headers.push_back(this->defaultHeaders[0]);
+    this->headers.push_back(this->defaultHeaders[1]);
+    this->headers.push_back(signatureHeader);
+    this->client->setHeaders(&this->headers);
+
+    ResponseStruct *rp = this->client->post(this->lastSentPayload.c_str());
 }
