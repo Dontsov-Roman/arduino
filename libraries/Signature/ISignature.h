@@ -10,8 +10,14 @@
 class ISignature
 {
 public:
-    const char virtual *sign(const char *payload);
-    bool virtual check(const char *payload, uint8_t *signature);
+    const char virtual *sign(const char *payload) = 0;
+    bool virtual check(const char *payload, uint8_t *signature) = 0;
+    const char virtual *signCanonical(
+        const char *method,
+        const char *path,
+        int64_t timestamp,
+        uint64_t seq,
+        const char *payload) = 0;
 
 protected:
     void virtual createHash(const char *payload, uint8_t *hash);
