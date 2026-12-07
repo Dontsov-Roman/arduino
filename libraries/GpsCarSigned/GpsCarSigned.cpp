@@ -21,8 +21,13 @@ void GpsCarSigned::sendData()
     uint8_t rawSignature[256] = {0};
 
     serializeJson(this->lastSentDoc, this->lastSentPayload);
-    this->signature->sign(this->lastSentPayload.c_str(), rawSignature);
-    this->lastSignature = reinterpret_cast<const char *>(rawSignature);
+    this->lastSignature = this->signature->sign(this->lastSentPayload.c_str());
+
+    if (!this->lastSignature || this->lastSignature == nullptr)
+    {
+        return;
+    }
+    // this->lastSignature = reinterpret_cast<const char *>(rawSignature);
     HeaderStruct signatureHeader{signatureHeaderName, this->lastSignature};
 
     this->headers.clear();
