@@ -22,6 +22,12 @@ class MockRsaSignature : public RsaSignature
 protected:
     void createHash(const char *payload, uint8_t *hash);
     esp_err_t createSignature(uint8_t *hash, uint8_t *signature);
+    esp_err_t signWithContext(
+        mbedtls_pk_context &pk,
+        mbedtls_entropy_context &entropy,
+        mbedtls_ctr_drbg_context &ctr_drbg,
+        uint8_t *hash,
+        uint8_t *signature);
 
 private:
     const char *mockedRsaPrivateKey = R"(-----BEGIN RSA PRIVATE KEY-----

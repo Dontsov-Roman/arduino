@@ -1,5 +1,59 @@
 #include "RsaSignature.h"
 
+const char *RsaSignature::buildCanonical(
+    const char *method,
+    const char *path,
+    int64_t timestamp,
+    uint64_t seq,
+    const char *payload)
+{
+    if (!method || !path || !payload)
+    {
+        return nullptr;
+    }
+
+    char metaBuf[48];
+    int metaLen = snprintf(metaBuf, sizeof(metaBuf), "\n%lld\n%llu\n",
+                           static_cast<long long>(timestamp),
+                           static_cast<unsigned long long>(seq));
+    if (metaLen < 0 || static_cast<size_t>(metaLen) >= sizeof(metaBuf))
+    {
+        return nullptr;
+    }
+
+    size_t totalLen = strlen(method) + 1 + strlen(path) + metaLen + strlen(payload);
+
+    this->canonicalBuffer = "";
+    if (!this->canonicalBuffer.reserve(totalLen))
+    {
+        return nullptr;
+    }
+
+    this->canonicalBuffer += method;
+    this->canonicalBuffer += '\n';
+    this->canonicalBuffer += path;
+    this->canonicalBuffer += metaBuf;
+    this->canonicalBuffer += payload;
+
+    return this->canonicalBuffer.c_str();
+}
+
+const char *RsaSignature::signCanonical(
+    const char *method,
+    const char *path,
+    int64_t timestamp,
+    uint64_t seq,
+    const char *payload)
+{
+    const char *canonical = this->buildCanonical(method, path, timestamp, seq, payload);
+    if (!canonical)
+    {
+        return nullptr;
+    }
+
+    return this->sign(canonical);
+}
+
 const char *RsaSignature::sign(const char *payload)
 {
     if (!payload)
@@ -35,7 +89,7 @@ void RsaSignature::createHash(const char *payload, uint8_t *hash)
 esp_err_t RsaSignature::createSignature(uint8_t *hash, uint8_t *signature)
 {
     return esp_ds_sign(
-        this->shaHash,
+        hash,
         &this->deviceDsData,
         HMAC_KEY4,
         signature);
@@ -44,10 +98,11 @@ esp_err_t RsaSignature::createSignature(uint8_t *hash, uint8_t *signature)
 bool RsaSignature::check(const char *payload, uint8_t *signature)
 {
     const char *result = this->sign(payload);
-    if (result == nullptr)
+    if (result == nullptr || signature == nullptr)
     {
         return false;
     }
+
     return memcmp(signature, this->base64Signature, this->signatureLength) == 0;
 }
 
